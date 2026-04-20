@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>MOØD — AI 스캔 결과</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Serif+Display&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body style="background-color: var(--ai-bg);">
+  <div class="app-container">
+    <header style="background: transparent;">
+      <i data-lucide="arrow-left" onclick="history.back()"></i>
+      <div class="logo" style="position: absolute; left: 50%; transform: translateX(-50%);">MOØD</div>
+      <i data-lucide="share-2"></i>
+    </header>
+
+    <main class="screen" style="padding-bottom: 120px;">
+      <!-- Analyzed Image Wrap -->
+      <div class="p-side mb-24">
+        <div style="position: relative; border-radius: var(--radius-card); overflow: hidden; height: 300px;">
+          <img src="https://picsum.photos/seed/interior-analysis/800/800" style="width: 100%; height: 100%; object-fit: cover;" alt="">
+          <!-- AI Scanning Overlay Effect -->
+          <div style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(255,255,255,0.1); display: flex; align-items: center; justify-content: center;">
+             <div style="padding: 12px 20px; background: rgba(0,0,0,0.7); color: #fff; border-radius: 100px; font-size: 13px; backdrop-filter: blur(10px);">
+               AI 분석 완료
+             </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Result Content -->
+      <div class="p-side">
+        <h2 class="t-h2 mb-12">분석된 무드: <span style="color: var(--blue);">보태니컬 미니멀</span></h2>
+        <p class="t-body mb-24">따뜻한 원목 가구와 생동감 넘치는 식물이 조화를 이루는 공간입니다. 다음 아이템들로 무드를 완성해보세요.</p>
+
+        <!-- Recommended Set -->
+        <div class="section-title-wrap">
+          <h3 class="t-h2">추천 세트</h3>
+        </div>
+        <div class="recommend-card" style="width: 100%; margin-bottom: 32px;" onclick="location.href='pdp.html'">
+          <img src="https://picsum.photos/seed/botanical-set/800/450" style="height: 200px;" alt="">
+          <div class="card-info" style="background: #fff;">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+              <div>
+                <p class="t-price">포레스트 거실 세트</p>
+                <p class="t-small">소파 + 테이블 + 대형 화분</p>
+              </div>
+              <p class="t-price" style="color: var(--blue);">1,240,000원</p>
+            </div>
+            <div class="hero-cta" style="width: 100%; text-align: center; background: var(--primary); color: #fff; margin-top: 16px;">세트 구성 보기</div>
+          </div>
+        </div>
+
+        <!-- Individual Items -->
+        <div class="section-title-wrap">
+          <h3 class="t-h2">어울리는 단품 추천</h3>
+        </div>
+        <div class="product-grid-3">
+          <div class="product-card-small" onclick="location.href='pdp.html'">
+            <div class="img-wrap"><img src="https://picsum.photos/seed/rattan-chair/300/300" alt=""></div>
+            <p class="t-small">라탄 체어</p>
+            <p class="t-price">189,000원</p>
+          </div>
+          <div class="product-card-small" onclick="location.href='pdp.html'">
+            <div class="img-wrap"><img src="https://picsum.photos/seed/olive-tree/300/300" alt=""></div>
+            <p class="t-small">올리브 나무</p>
+            <p class="t-price">54,000원</p>
+          </div>
+          <div class="product-card-small" onclick="location.href='pdp.html'">
+            <div class="img-wrap"><img src="https://picsum.photos/seed/jute-rug/300/300" alt=""></div>
+            <p class="t-small">황마 러그</p>
+            <p class="t-price">72,000원</p>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Fixed Bottom Bar -->
+    <div style="position: fixed; bottom: 0; left: 50%; transform: translateX(-50%); width: 100%; max-width: 480px; padding: 20px; background: #fff; border-top: 1px solid var(--divider); z-index: 100;">
+      <div class="btn-primary" onclick="location.href='index.html'">내 공간에 배치해보기</div>
+    </div>
+  </div>
+  <script>lucide.createIcons();</script>
+</body>
+</html>

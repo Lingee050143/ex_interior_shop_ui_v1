@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>MOØD — 상품 상세</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Serif+Display&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    /* PDP specific styles */
+    .pdp-image-slider {
+      width: 100%;
+      aspect-ratio: 1;
+      position: relative;
+    }
+    .pdp-image-slider img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .slider-dots {
+      position: absolute;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 6px;
+    }
+    .slider-dot {
+      width: 6px;
+      height: 6px;
+      background: rgba(255,255,255,0.5);
+      border-radius: 50%;
+    }
+    .slider-dot.active {
+      background: #fff;
+      width: 20px;
+      border-radius: 100px;
+    }
+    .pdp-info {
+      padding: 24px var(--pad-side);
+    }
+    .ai-placement-banner {
+      background: var(--ai-bg);
+      padding: 16px;
+      border-radius: var(--radius-card);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 24px;
+      cursor: pointer;
+    }
+    .sub-inline-banner {
+      background: #FDF9F0;
+      border: 1px solid #F5E8C8;
+      padding: 16px;
+      border-radius: var(--radius-card);
+      margin-top: 32px;
+    }
+    .purchase-bar {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 480px;
+      background: #fff;
+      border-top: 1px solid var(--divider);
+      padding: 12px var(--pad-side) calc(12px + var(--safe-area-bottom));
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      z-index: 1000;
+    }
+    .btn-outline {
+      border: 1.5px solid var(--primary);
+      padding: 16px;
+      border-radius: var(--radius-btn);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex: 0 0 56px;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-container">
+    <header style="position: absolute; background: transparent; width: 100%; z-index: 10;">
+      <i data-lucide="arrow-left" onclick="history.back()" style="background: rgba(255,255,255,0.8); border-radius: 50%; padding: 4px;"></i>
+      <div class="header-icons">
+        <i data-lucide="share-2" style="background: rgba(255,255,255,0.8); border-radius: 50%; padding: 4px;"></i>
+        <i data-lucide="shopping-cart" style="background: rgba(255,255,255,0.8); border-radius: 50%; padding: 4px;"></i>
+      </div>
+    </header>
+
+    <main class="screen" style="padding-bottom: 120px;">
+      <!-- Image Slider -->
+      <div class="pdp-image-slider">
+        <img src="https://picsum.photos/seed/monstera-pot/800/800" alt="">
+        <div class="slider-dots">
+          <div class="slider-dot active"></div>
+          <div class="slider-dot"></div>
+          <div class="slider-dot"></div>
+        </div>
+      </div>
+
+      <div class="pdp-info">
+        <span class="t-small" style="color: var(--blue); font-weight: 600;">MOØD Only</span>
+        <h1 class="t-h1 mb-12" style="font-size: 24px; margin-top: 8px;">몬스테라 대형 화분 + 원목 스탠드</h1>
+        <div class="t-price" style="font-size: 22px; display: flex; align-items: center; gap: 8px;">
+          <span style="color: var(--blue);">15%</span>
+          <span>54,400원</span>
+          <span class="t-small" style="text-decoration: line-through;">64,000원</span>
+        </div>
+
+        <hr style="border: none; border-top: 1px solid var(--divider); margin: 24px 0;">
+
+        <!-- AI Placement Trigger -->
+        <div class="ai-placement-banner" onclick="location.href='scan-result.html'">
+          <div style="display: flex; align-items: center; gap: 12px;">
+            <div style="background: #fff; padding: 8px; border-radius: 8px; box-shadow: var(--shadow-sm);">
+              <i data-lucide="layout" size="20" color="var(--primary)"></i>
+            </div>
+            <div>
+              <p class="t-h2" style="font-size: 15px;">내 공간에 미리 배치해보기</p>
+              <p class="t-small">AI 무드 스캔 데이터를 확인하세요</p>
+            </div>
+          </div>
+          <i data-lucide="chevron-right" size="20" color="var(--muted)"></i>
+        </div>
+
+        <!-- Subscription Banner (Conditional) -->
+        <div class="sub-inline-banner">
+          <div style="display: flex; gap: 12px;">
+             <i data-lucide="package" color="var(--gold)"></i>
+             <div>
+               <p class="t-h2" style="color: var(--gold);">정기 구독으로 20% 더 저렴하게</p>
+               <p class="t-body" style="font-size: 13px; margin-top: 4px;">매월 영양제와 관리 가이드를 보내드려요.</p>
+               <a href="#" style="display: inline-block; margin-top: 10px; font-weight: 700; color: var(--primary); text-decoration: underline;">구독 플랜 보기</a>
+             </div>
+          </div>
+        </div>
+
+        <!-- Product Description Mock -->
+        <div style="margin-top: 40px;">
+          <h3 class="t-h2 mb-12">상품 정보</h3>
+          <p class="t-body" style="color: var(--secondary);">초보 집사도 키우기 쉬운 몬스테라입니다. 자연스러운 인테리어 무드와 공기 정화 기능을 동시에 챙겨보세요. 원목 스탠드가 기본 포함되어 공간의 품격을 높여줍니다.</p>
+        </div>
+      </div>
+    </main>
+
+    <!-- Fixed Purchase Bar -->
+    <div class="purchase-bar">
+      <div class="btn-outline">
+        <i data-lucide="heart" size="24" color="var(--primary)"></i>
+      </div>
+      <div class="btn-outline" onclick="location.href='cart.html'" style="border-color: var(--divider);">
+        <i data-lucide="shopping-cart" size="24" color="var(--muted)"></i>
+      </div>
+      <div class="btn-primary" style="flex: 1;" onclick="location.href='cart.html'">바로 구매하기</div>
+    </div>
+  </div>
+  <script>lucide.createIcons();</script>
+</body>
+</html>

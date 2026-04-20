@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>MOØD — 주문 완료</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Serif+Display&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    .success-icon-wrap {
+      width: 80px;
+      height: 80px;
+      background: var(--bg-sub);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 60px auto 24px;
+    }
+    /* Bottom Sheet Modal */
+    #sub-modal-backdrop {
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background: rgba(0,0,0,0.5);
+      z-index: 2000;
+      display: none;
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+    #sub-modal {
+      position: fixed;
+      bottom: -100%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 480px;
+      background: #fff;
+      border-radius: 20px 20px 0 0;
+      padding: 32px var(--pad-side) calc(32px + var(--safe-area-bottom));
+      z-index: 2001;
+      transition: bottom 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .modal-close {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-container">
+    <header>
+      <div class="logo" style="position: absolute; left: 50%; transform: translateX(-50%);">MOØD</div>
+      <i data-lucide="home" onclick="location.href='index.html'"></i>
+    </header>
+
+    <main class="screen">
+      <div class="p-side" style="text-align: center;">
+        <div class="success-icon-wrap">
+          <i data-lucide="check" size="40" color="var(--primary)"></i>
+        </div>
+        <h1 class="t-h1 mb-12">주문이 완료되었습니다</h1>
+        <p class="t-body" style="color: var(--secondary);">결제 금액 90,400원<br>주문 번호: 20260420-00412</p>
+
+        <div style="margin-top: 60px; display: flex; flex-direction: column; gap: 12px;">
+          <div class="btn-primary" onclick="location.href='index.html'">쇼핑 계속하기</div>
+          <div class="btn-primary" style="background: var(--bg-sub); color: var(--primary);">주문 내역 보기</div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Subscription Upsell Bottom Sheet -->
+    <div id="sub-modal-backdrop"></div>
+    <div id="sub-modal">
+      <div class="modal-close" onclick="hideModal()"><i data-lucide="x"></i></div>
+      <div style="text-align: center;">
+        <i data-lucide="heart" size="48" color="var(--gold)" style="margin-bottom: 20px;"></i>
+        <h2 class="t-h1 mb-12">식물을 더 쉽게 키우고 싶나요?</h2>
+        <p class="t-body mb-24" style="color: var(--secondary);">방금 구매하신 **몬스테라**를 위한<br>영양제와 관리 가이드를 정기적으로 보내드려요.</p>
+        
+        <div class="choice-item selected" style="border-color: var(--gold); background: #FDF9F0; text-align: left; margin-bottom: 24px;">
+           <div>
+             <p class="t-h2" style="font-size: 15px;">매월 정기 케어 패키지</p>
+             <p class="t-small">영양제 2종 + 관리 가이드 북</p>
+           </div>
+           <p class="t-price" style="color: var(--gold);">월 4,900원</p>
+        </div>
+
+        <div class="btn-primary" style="background: var(--gold);" onclick="alert('구독이 신청되었습니다!'); hideModal();">
+          30일 무료 체험 시작하기
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    lucide.createIcons();
+
+    // Show modal automatically after 1 second
+    setTimeout(() => {
+      showModal();
+    }, 1000);
+
+    function showModal() {
+      const backdrop = document.getElementById('sub-modal-backdrop');
+      const modal = document.getElementById('sub-modal');
+      backdrop.style.display = 'block';
+      setTimeout(() => {
+        backdrop.style.opacity = '1';
+        modal.style.bottom = '0';
+      }, 10);
+    }
+
+    function hideModal() {
+      const backdrop = document.getElementById('sub-modal-backdrop');
+      const modal = document.getElementById('sub-modal');
+      backdrop.style.opacity = '0';
+      modal.style.bottom = '-100%';
+      setTimeout(() => {
+        backdrop.style.display = 'none';
+      }, 300);
+    }
+  </script>
+</body>
+</html>

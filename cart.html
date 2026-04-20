@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>MOØD — 장바구니</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Serif+Display&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    .cart-item {
+      display: flex;
+      gap: 16px;
+      padding: 20px 0;
+      border-bottom: 1px solid var(--divider);
+    }
+    .cart-item img {
+      width: 80px;
+      height: 80px;
+      border-radius: 8px;
+      object-fit: cover;
+    }
+    .quantity-control {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: 12px;
+      border: 1px solid var(--divider);
+      width: fit-content;
+      padding: 4px 8px;
+      border-radius: 4px;
+    }
+    .cart-footer {
+      background: var(--bg-sub);
+      padding: 24px var(--pad-side);
+      margin-top: 40px;
+    }
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-container">
+    <header>
+      <i data-lucide="arrow-left" onclick="history.back()"></i>
+      <h2 class="t-h2" style="position: absolute; left: 50%; transform: translateX(-50%);">장바구니</h2>
+    </header>
+
+    <main class="screen" style="padding-bottom: 150px;">
+      <div class="p-side">
+        <!-- Cart Items -->
+        <div class="cart-item">
+          <img src="https://picsum.photos/seed/monstera-pot/200/200" alt="">
+          <div style="flex: 1;">
+            <div style="display: flex; justify-content: space-between;">
+              <p class="t-body" style="font-weight: 600;">몬스테라 대형 화분 + 원목 스탠드</p>
+              <i data-lucide="x" size="18" color="var(--muted)"></i>
+            </div>
+            <p class="t-price" style="margin-top:4px;">54,400원</p>
+            <div class="quantity-control">
+              <i data-lucide="minus" size="14"></i>
+              <span>1</span>
+              <i data-lucide="plus" size="14"></i>
+            </div>
+          </div>
+        </div>
+
+        <div class="cart-item">
+          <img src="https://picsum.photos/seed/linen-cushion/200/200" alt="">
+          <div style="flex: 1;">
+            <div style="display: flex; justify-content: space-between;">
+              <p class="t-body" style="font-weight: 600;">린넨 쿠션 (어스 베이지)</p>
+              <i data-lucide="x" size="18" color="var(--muted)"></i>
+            </div>
+            <p class="t-price" style="margin-top:4px;">18,000원</p>
+            <div class="quantity-control">
+              <i data-lucide="minus" size="14"></i>
+              <span>2</span>
+              <i data-lucide="plus" size="14"></i>
+            </div>
+          </div>
+        </div>
+
+        <!-- Inline Subscription Banner Trigger -->
+        <div class="sub-inline-banner" style="margin-top: 24px; background: #F4F4F2; border: none;">
+          <div style="display: flex; align-items: center; justify-content: space-between;">
+            <div style="display: flex; align-items: center; gap: 10px;">
+              <i data-lucide="refresh-cw" size="18" color="var(--gold)"></i>
+              <p class="t-body" style="font-size: 13px;">이 상품들을 **정기 배송**으로 받으시겠어요?</p>
+            </div>
+            <span style="font-weight: 700; color: var(--gold); font-size: 13px;">전환하기</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Price Summary -->
+      <div class="cart-footer">
+        <div class="summary-row">
+          <p class="t-body">총 상품 금액</p>
+          <p class="t-body">90,400원</p>
+        </div>
+        <div class="summary-row">
+          <p class="t-body">배송비</p>
+          <p class="t-body">무료</p>
+        </div>
+        <div class="summary-row" style="margin-top: 20px; padding-top: 20px; border-top: 1px solid var(--divider);">
+          <p class="t-h2">결제 예정 금액</p>
+          <p class="t-h2" style="font-size: 20px;">90,400원</p>
+        </div>
+      </div>
+    </main>
+
+    <!-- Bottom Action -->
+    <div style="position: fixed; bottom: 0; left: 50%; transform: translateX(-50%); width: 100%; max-width: 480px; padding: 20px; background: #fff; border-top: 1px solid var(--divider); z-index: 100;">
+      <div class="btn-primary" onclick="location.href='order-complete.html'">90,400원 결제하기</div>
+    </div>
+  </div>
+  <script>lucide.createIcons();</script>
+</body>
+</html>

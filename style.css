@@ -1,0 +1,472 @@
+:root {
+  /* Color Tokens */
+  --bg: #FFFFFF;
+  --bg-sub: #F5F5F5;
+  --primary: #0E0E0E;
+  --secondary: #3A3A3A;
+  --muted: #9A9A9A;
+  --divider: #ECECEC;
+  --blue: #2D4EF5;
+  --gold: #B8954A;
+  --ai-bg: #F4F4F2;
+  --dark-bg: #0A0A0A;
+  
+  /* Spacing & Sizing */
+  --safe-area-top: env(safe-area-inset-top, 0px);
+  --safe-area-bottom: env(safe-area-inset-bottom, 0px);
+  --pad-side: 16px;
+  --radius-card: 12px;
+  --radius-chip: 100px;
+  --radius-btn: 8px;
+  
+  /* Shadows */
+  --shadow-sm: 0 2px 12px rgba(0,0,0,0.06);
+  --shadow-fab: 0 4px 16px rgba(0,0,0,0.15);
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif;
+  background-color: var(--bg);
+  color: var(--primary);
+  line-height: 1.5;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, .serif {
+  font-family: 'DM Serif Display', 'Pretendard', serif;
+  margin: 0;
+}
+
+/* Typography Scale */
+.t-h1 { font-size: 22px; font-weight: 700; }
+.t-h2 { font-size: 17px; font-weight: 600; }
+.t-body { font-size: 14px; font-weight: 400; }
+.t-price { font-size: 15px; font-weight: 700; }
+.t-small { font-size: 12px; font-weight: 400; color: var(--muted); }
+
+/* Layout Components */
+.app-container {
+  max-width: 480px; /* Mobile width constraint for web preview */
+  margin: 0 auto;
+  min-height: 100vh;
+  position: relative;
+  background: var(--bg);
+}
+
+header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--bg);
+  padding: calc(12px + var(--safe-area-top)) var(--pad-side) 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 24px;
+  letter-spacing: 2px;
+  color: var(--primary);
+}
+
+.header-icons {
+  display: flex;
+  gap: 16px;
+}
+
+.header-icons i {
+  font-size: 20px;
+  cursor: pointer;
+}
+
+/* Bottom Tab Bar */
+.tab-bar {
+  position: fixed;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 480px;
+  height: calc(60px + var(--safe-area-bottom));
+  background: var(--bg);
+  border-top: 1px solid var(--divider);
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  padding-bottom: var(--safe-area-bottom);
+  z-index: 1000;
+}
+
+.tab-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  color: var(--muted);
+  font-size: 10px;
+  cursor: pointer;
+  flex: 1;
+}
+
+.tab-item.active {
+  color: var(--primary);
+}
+
+.tab-item i {
+  font-size: 24px;
+}
+
+/* AI FAB */
+.fab-scan {
+  position: relative;
+  top: -20px;
+  width: 56px;
+  height: 56px;
+  background: var(--primary);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  box-shadow: var(--shadow-fab);
+  border: 4px solid var(--bg);
+}
+
+.fab-scan i {
+  font-size: 28px;
+}
+
+/* Home Screen */
+.screen {
+  padding-bottom: 100px;
+}
+
+.hero-banner {
+  width: 100%;
+  height: 400px;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-banner img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hero-content {
+  position: absolute;
+  bottom: 40px;
+  left: 20px;
+  color: #fff;
+  text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+}
+
+.hero-cta {
+  margin-top: 16px;
+  padding: 12px 24px;
+  background: var(--bg);
+  color: var(--primary);
+  border-radius: var(--radius-btn);
+  font-weight: 600;
+  display: inline-block;
+  cursor: pointer;
+}
+
+/* Mood Chips */
+.mood-chip-container {
+  display: flex;
+  gap: 8px;
+  padding: 20px var(--pad-side);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.mood-chip-container::-webkit-scrollbar { display: none; }
+
+.mood-chip {
+  padding: 8px 16px;
+  background: var(--bg-sub);
+  border-radius: var(--radius-chip);
+  font-size: 13px;
+  white-space: nowrap;
+  color: var(--secondary);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.mood-chip.active {
+  background: var(--primary);
+  color: #fff;
+}
+
+/* AI Recommendation Section */
+.ai-section {
+  background: var(--ai-bg);
+  padding: 24px var(--pad-side);
+  margin-bottom: 12px;
+}
+
+.section-title-wrap {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.ai-badge {
+  font-size: 10px;
+  padding: 2px 6px;
+  background: var(--primary);
+  color: #fff;
+  border-radius: 4px;
+  margin-right: 6px;
+  vertical-align: middle;
+}
+
+.recommend-scroll {
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding-bottom: 4px;
+}
+
+.recommend-scroll::-webkit-scrollbar { display: none; }
+
+.recommend-card {
+  min-width: 160px;
+  background: #fff;
+  border-radius: var(--radius-card);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+}
+
+.recommend-card img {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+}
+
+.card-info {
+  padding: 12px;
+}
+
+/* Product Card 3-col */
+.product-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  padding: 0 var(--pad-side);
+}
+
+.product-card-small {
+  cursor: pointer;
+}
+
+.product-card-small .img-wrap {
+  aspect-ratio: 1;
+  border-radius: var(--radius-card);
+  overflow: hidden;
+  margin-bottom: 8px;
+}
+
+.product-card-small img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Select Shop / Dark Mode */
+.dark-screen {
+  background: var(--dark-bg);
+  color: #fff;
+}
+
+.dark-screen .mood-hero {
+  height: 300px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.dark-screen .mood-hero h1 {
+  font-size: 48px;
+  z-index: 1;
+}
+
+.dark-screen .mood-hero-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.5;
+}
+
+/* Utilities */
+.mb-24 { margin-bottom: 24px; }
+.mb-12 { margin-bottom: 12px; }
+.p-side { padding: 0 var(--pad-side); }
+
+/* Onboarding UI */
+.onboarding-container {
+  padding: 40px var(--pad-side);
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.progress-bar-wrap {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 32px;
+}
+
+.progress-dot {
+  flex: 1;
+  height: 4px;
+  background: var(--divider);
+  border-radius: 2px;
+}
+
+.progress-dot.active {
+  background: var(--primary);
+}
+
+.step-content {
+  flex: 1;
+}
+
+.skip-btn {
+  text-align: right;
+  color: var(--muted);
+  font-size: 14px;
+  margin-bottom: 20px;
+  cursor: pointer;
+}
+
+.onboarding-title {
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.4;
+  margin-bottom: 32px;
+}
+
+/* Onboarding Cards (Step 3) */
+.mood-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.mood-select-card {
+  position: relative;
+  aspect-ratio: 1;
+  border-radius: var(--radius-card);
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.mood-select-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s;
+}
+
+.mood-select-card.selected img {
+  transform: scale(1.1);
+  filter: brightness(0.7);
+}
+
+.mood-select-card .mood-label {
+  position: absolute;
+  bottom: 12px;
+  left: 12px;
+  color: #fff;
+  font-weight: 600;
+  text-shadow: 0 1px 4px rgba(0,0,0,0.5);
+}
+
+.mood-select-card .check-icon {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 24px;
+  height: 24px;
+  background: var(--primary);
+  color: #fff;
+  border-radius: 50%;
+  display: none;
+  align-items: center;
+  justify-content: center;
+}
+
+.mood-select-card.selected .check-icon {
+  display: flex;
+}
+
+/* Selection List (Step 1, 2, 4) */
+.choice-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.choice-item {
+  padding: 18px 20px;
+  border: 1.5px solid var(--divider);
+  border-radius: var(--radius-btn);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.choice-item.selected {
+  border-color: var(--primary);
+  background: var(--bg-sub);
+}
+
+.choice-item span {
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.bottom-cta-wrap {
+  padding: 20px 0;
+  background: var(--bg);
+}
+
+.btn-primary {
+  width: 100%;
+  padding: 16px;
+  background: var(--primary);
+  color: #fff;
+  border-radius: var(--radius-btn);
+  font-weight: 600;
+  font-size: 16px;
+  text-align: center;
+  cursor: pointer;
+}
+
+.btn-primary.disabled {
+  background: var(--divider);
+  color: var(--muted);
+  cursor: not-allowed;
+}

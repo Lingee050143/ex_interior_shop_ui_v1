@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>MOØD — 무드 기반 개인화 인테리어 커머스</title>
+  <link rel="stylesheet" href="style.css">
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Serif+Display&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+  <div class="app-container">
+    <!-- Header -->
+    <header>
+      <div class="logo">MOØD</div>
+      <div class="header-icons">
+        <i data-lucide="search"></i>
+        <i data-lucide="bell"></i>
+        <i data-lucide="shopping-cart"></i>
+      </div>
+    </header>
+
+    <!-- Main Screens Container -->
+    <main id="main-content">
+      <!-- Home Screen -->
+      <section id="home-screen" class="screen">
+        <!-- Hero Banner -->
+        <div class="hero-banner">
+          <img src="https://picsum.photos/seed/minimal-living-room/800/1000" alt="Hero">
+          <div class="hero-content">
+            <h1 class="t-h1 mb-12">당신의 공간을 위한<br>AI 무드 스캔</h1>
+            <p class="t-body">사진 한 장으로 어울리는 가구를 추천받으세요.</p>
+            <div class="hero-cta">지금 시작하기</div>
+          </div>
+        </div>
+
+        <!-- Mood Chips -->
+        <div class="mood-chip-container">
+          <div class="mood-chip active"># 전체</div>
+          <div class="mood-chip"># 보태니컬</div>
+          <div class="mood-chip"># 웜 미니멀</div>
+          <div class="mood-chip"># 모던 다크</div>
+          <div class="mood-chip"># 내추럴</div>
+          <div class="mood-chip"># 시티 팝</div>
+        </div>
+
+        <!-- AI Recommendation Section -->
+        <section class="ai-section">
+          <div class="section-title-wrap">
+            <h2 class="t-h2"><span class="ai-badge">AI</span>지수님께 어울리는 무드</h2>
+            <i data-lucide="chevron-right" size="18"></i>
+          </div>
+          <div class="recommend-scroll">
+            <!-- Card 1 -->
+            <div class="recommend-card">
+              <img src="https://picsum.photos/seed/botanical-living/400/400" alt="Rec 1">
+              <div class="card-info">
+                <span class="t-small">보태니컬 무드</span>
+                <p class="t-price" style="margin-top:4px;">그리너리 리빙 세트</p>
+                <p class="t-price" style="color:var(--blue); font-size: 14px;">15% 284,000원</p>
+              </div>
+            </div>
+            <!-- Card 2 -->
+            <div class="recommend-card">
+              <img src="https://picsum.photos/seed/warm-bedroom/400/400" alt="Rec 2">
+              <div class="card-info">
+                <span class="t-small">웜 미니멀</span>
+                <p class="t-price" style="margin-top:4px;">포근한 베딩 세트</p>
+                <p class="t-price" style="color:var(--blue); font-size: 14px;">10% 159,000원</p>
+              </div>
+            </div>
+            <!-- Card 3 -->
+            <div class="recommend-card">
+              <img src="https://picsum.photos/seed/modern-lamp/400/400" alt="Rec 3">
+              <div class="card-info">
+                <span class="t-small">모던 다크</span>
+                <p class="t-price" style="margin-top:4px;">스포트라이트 조명</p>
+                <p class="t-price" style="color:var(--blue); font-size: 14px;">20% 89,000원</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Product Grid Section -->
+        <section class="p-side">
+          <div class="section-title-wrap">
+            <h2 class="t-h2">오직 여기에만, MOØD Only</h2>
+          </div>
+          <div class="product-grid-3 mb-24">
+            <div class="product-card-small" onclick="location.href='pdp.html'">
+              <div class="img-wrap"><img src="https://picsum.photos/seed/oak-side-table/300/300" alt="P1"></div>
+              <p class="t-small">사이드 테이블</p>
+              <p class="t-price">45,000원</p>
+            </div>
+            <div class="product-card-small" onclick="location.href='pdp.html'">
+              <div class="img-wrap"><img src="https://picsum.photos/seed/linen-cushion/300/300" alt="P2"></div>
+              <p class="t-small">린넨 쿠션</p>
+              <p class="t-price">18,000원</p>
+            </div>
+            <div class="product-card-small" onclick="location.href='pdp.html'">
+              <div class="img-wrap"><img src="https://picsum.photos/seed/monstera-pot/300/300" alt="P3"></div>
+              <p class="t-small">몬스테라 화분</p>
+              <p class="t-price">32,000원</p>
+            </div>
+            <div class="product-card-small">
+              <div class="img-wrap"><img src="https://picsum.photos/seed/pendant-light/300/300" alt="P4"></div>
+              <p class="t-small">글라스 팬던트</p>
+              <p class="t-price">124,000원</p>
+            </div>
+            <div class="product-card-small">
+              <div class="img-wrap"><img src="https://picsum.photos/seed/linen-sofa/300/300" alt="P5"></div>
+              <p class="t-small">미니멀 소파</p>
+              <p class="t-price">890,000원</p>
+            </div>
+            <div class="product-card-small">
+              <div class="img-wrap"><img src="https://picsum.photos/seed/interior-1/300/300" alt="P6"></div>
+              <p class="t-small">빈티지 카페트</p>
+              <p class="t-price">67,000원</p>
+            </div>
+          </div>
+        </section>
+      </section>
+
+      <!-- Select Screen -->
+      <section id="select-screen" class="screen dark-screen" style="display:none;">
+        <div class="mood-hero">
+          <img src="https://picsum.photos/seed/luxury-interior/800/1000" class="mood-hero-bg" alt="Hero">
+          <h1>SELECT SHOP</h1>
+        </div>
+        <div class="p-side">
+          <h2 class="t-h2 serif" style="font-size: 24px; margin: 20px 0;">Mood Of The Week</h2>
+          <div class="recommend-card" style="width: 100%; margin-bottom: 20px;">
+            <img src="https://picsum.photos/seed/brand-space/800/500" style="height: 240px;" alt="">
+            <div class="card-info" style="background: #111;">
+              <p class="t-h1 serif">Silent Luxury</p>
+              <p class="t-body" style="color: #ccc;">단순함 속에 깃든 깊이감. 하이엔드 오브제 컬렉션.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- Subscription Screen -->
+      <section id="sub-screen" class="screen" style="display:none; padding-top: 20px;">
+        <div class="p-side">
+          <h1 class="t-h1 serif mb-24" style="color: var(--gold); font-size: 32px;">MOØD Care</h1>
+          <p class="t-body mb-24">당신의 소중한 식물과 공간을 위한<br>프리미엄 정기 구독 서비스</p>
+          
+          <div class="recommend-card" style="width: 100%; border: 1px solid var(--gold); margin-bottom: 20px;">
+            <img src="https://picsum.photos/seed/botanical-plant/800/400" style="height: 200px;" alt="">
+            <div class="card-info">
+              <span class="ai-badge" style="background: var(--gold);">PREMIUM</span>
+              <p class="t-h2" style="margin-top:12px;">에어 퓨리파잉 식물 정기구독</p>
+              <p class="t-body" style="margin-top:8px;">매월 새로운 공기정화 식물과 영양제 패키지</p>
+              <div class="hero-cta" style="background: var(--gold); color: #fff; width: 100%; text-align: center; margin-top: 16px;">첫 달 0원에 시작하기</div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Tab Bar -->
+    <nav class="tab-bar">
+      <div class="tab-item active" onclick="switchTab('home')">
+        <i data-lucide="home"></i>
+        <span>홈</span>
+      </div>
+      <div class="tab-item" onclick="switchTab('select')">
+        <i data-lucide="compass"></i>
+        <span>무드탐색</span>
+      </div>
+      <div class="tab-item fab-scan">
+        <i data-lucide="camera"></i>
+      </div>
+      <div class="tab-item" onclick="switchTab('sub')">
+        <i data-lucide="package"></i>
+        <span>구독</span>
+      </div>
+      <div class="tab-item" onclick="switchTab('my')">
+        <i data-lucide="user"></i>
+        <span>마이</span>
+      </div>
+    </nav>
+  </div>
+
+  <script src="main.js"></script>
+</body>
+</html>

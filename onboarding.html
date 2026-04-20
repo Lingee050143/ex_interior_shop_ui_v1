@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>MOØD — 온보딩</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Serif+Display&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+  <div class="app-container">
+    <div class="onboarding-container">
+      <!-- Progress Bar -->
+      <div class="progress-bar-wrap" id="progress-container">
+        <div class="progress-dot active"></div>
+        <div class="progress-dot"></div>
+        <div class="progress-dot"></div>
+        <div class="progress-dot"></div>
+        <div class="progress-dot"></div>
+      </div>
+
+      <div class="skip-btn" id="skip-btn">나중에 설정할게요</div>
+
+      <div class="step-content" id="step-content">
+        <!-- Step 0: Intro -->
+        <div class="onboarding-step" id="step-0">
+          <div style="height: 60vh; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center;">
+            <div class="logo" style="font-size: 64px; margin-bottom: 24px;">MOØD</div>
+            <p class="serif" style="font-size: 20px;">당신만의 공간을 위한<br>가장 감각적인 탐색</p>
+          </div>
+        </div>
+
+        <!-- Step 1: Situation -->
+        <div class="onboarding-step" id="step-1" style="display:none;">
+          <h2 class="onboarding-title">어떤 공간을<br>꾸미고 싶으신가요?</h2>
+          <div class="choice-list">
+            <div class="choice-item" onclick="selectChoice(this)">
+              <span>새로운 집으로 이사해요</span>
+              <i data-lucide="chevron-right"></i>
+            </div>
+            <div class="choice-item" onclick="selectChoice(this)">
+              <span>기분 전환이 필요해요</span>
+              <i data-lucide="chevron-right"></i>
+            </div>
+            <div class="choice-item" onclick="selectChoice(this)">
+              <span>공간을 효율적으로 쓰고 싶어요</span>
+              <i data-lucide="chevron-right"></i>
+            </div>
+            <div class="choice-item" onclick="selectChoice(this)">
+              <span>나만 아는 아지트를 만들래요</span>
+              <i data-lucide="chevron-right"></i>
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 3: Mood (Will be shown via JS) -->
+        <div class="onboarding-step" id="step-3" style="display:none;">
+          <h2 class="onboarding-title">가장 끌리는 분위기를<br>모두 골라주세요</h2>
+          <div class="mood-grid">
+            <div class="mood-select-card" onclick="toggleMood(this)">
+              <img src="https://picsum.photos/seed/botanical-living/400/400" alt="">
+              <div class="mood-label">보태니컬</div>
+              <div class="check-icon"><i data-lucide="check" size="14"></i></div>
+            </div>
+            <div class="mood-select-card" onclick="toggleMood(this)">
+              <img src="https://picsum.photos/seed/warm-bedroom/400/400" alt="">
+              <div class="mood-label">웜 미니멀</div>
+              <div class="check-icon"><i data-lucide="check" size="14"></i></div>
+            </div>
+            <div class="mood-select-card" onclick="toggleMood(this)">
+              <img src="https://picsum.photos/seed/modern-dark/400/400" alt="">
+              <div class="mood-label">모던 다크</div>
+              <div class="check-icon"><i data-lucide="check" size="14"></i></div>
+            </div>
+            <div class="mood-select-card" onclick="toggleMood(this)">
+              <img src="https://picsum.photos/seed/natural-wood/400/400" alt="">
+              <div class="mood-label">내추럴</div>
+              <div class="check-icon"><i data-lucide="check" size="14"></i></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 4: Co-habitants / Plants -->
+        <div class="onboarding-step" id="step-4" style="display:none;">
+          <h2 class="onboarding-title">누구와 함께<br>살고 계신가요?</h2>
+          <div class="choice-list">
+            <div class="choice-item" onclick="selectChoice(this)">
+              <span>혼자 살아요</span>
+              <i data-lucide="chevron-right"></i>
+            </div>
+            <div class="choice-item" onclick="selectChoice(this)">
+              <span>반려동물과 살아요</span>
+              <i data-lucide="chevron-right"></i>
+            </div>
+            <div class="choice-item plant-trigger" onclick="selectChoice(this)">
+              <span>식물과 함께 살아요</span>
+              <i data-lucide="chevron-right"></i>
+            </div>
+            <div class="choice-item" onclick="selectChoice(this)">
+              <span>가족과 살아요</span>
+              <i data-lucide="chevron-right"></i>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom button -->
+      <div class="bottom-cta-wrap">
+        <div class="btn-primary" id="next-btn" onclick="nextStep()">다음으로</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    lucide.createIcons();
+    
+    let currentStep = 0;
+    const totalSteps = 4;
+
+    function selectChoice(el) {
+      const step = el.closest('.onboarding-step');
+      step.querySelectorAll('.choice-item').forEach(item => item.classList.remove('selected'));
+      el.classList.add('selected');
+      document.getElementById('next-btn').classList.remove('disabled');
+    }
+
+    function toggleMood(el) {
+      el.classList.toggle('selected');
+      const selectedMoods = document.querySelectorAll('.mood-select-card.selected').length;
+      if (selectedMoods > 0) {
+        document.getElementById('next-btn').classList.remove('disabled');
+      } else {
+        document.getElementById('next-btn').classList.add('disabled');
+      }
+    }
+
+    function nextStep() {
+      if (document.getElementById('next-btn').classList.contains('disabled') && currentStep !== 0) return;
+
+      document.getElementById(`step-${currentStep}`)?.style.setProperty('display', 'none');
+      
+      // Step routing
+      if (currentStep === 0) currentStep = 1;
+      else if (currentStep === 1) currentStep = 3;
+      else if (currentStep === 3) currentStep = 4;
+      else if (currentStep === 4) {
+        window.location.href = 'index.html';
+        return;
+      }
+
+      const nextEl = document.getElementById(`step-${currentStep}`);
+      if (nextEl) {
+        nextEl.style.display = 'block';
+        updateProgress();
+      }
+    }
+
+    function updateProgress() {
+      const prog = document.getElementById('progress-container');
+      const skip = document.getElementById('skip-btn');
+      const nextBtn = document.getElementById('next-btn');
+
+      if (currentStep === 0) {
+        prog.style.visibility = 'hidden';
+        skip.style.visibility = 'hidden';
+        nextBtn.innerText = '시작하기';
+        nextBtn.classList.remove('disabled');
+      } else {
+        prog.style.visibility = 'visible';
+        skip.style.visibility = 'visible';
+        nextBtn.innerText = '다음으로';
+        if (!document.querySelector(`#step-${currentStep} .selected`)) {
+          nextBtn.classList.add('disabled');
+        } else {
+          nextBtn.classList.remove('disabled');
+        }
+      }
+
+      const dots = document.querySelectorAll('.progress-dot');
+      dots.forEach((dot, idx) => {
+        if (idx < currentStep) dot.classList.add('active');
+        else dot.classList.remove('active');
+      });
+    }
+
+    // Initialize
+    updateProgress();
+  </script>
+</body>
+</html>
